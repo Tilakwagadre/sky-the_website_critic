@@ -58,8 +58,7 @@ export async function GET(req) {
         headers: {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
         },
-        signal: controller.signal,
-        next: { revalidate: 0 }
+        signal: controller.signal
       });
       return Response.json({ exists: true });
     } catch (err) {
@@ -76,8 +75,7 @@ export async function GET(req) {
           headers: {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
           },
-          signal: getController.signal,
-          next: { revalidate: 0 }
+          signal: getController.signal
         });
         return Response.json({ exists: true });
       } catch {
