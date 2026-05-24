@@ -3,21 +3,84 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #000000;
+  --foreground: #ededed;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Premium mesh background with moving radial gradients */
+.bg-mesh {
+  background-color: #050505;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(244, 75%, 15%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(263, 70%, 15%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, hsla(280, 80%, 10%, 0.2) 0px, transparent 40%);
+}
+
+/* Subtle float animation for the character */
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Smooth fade-in and scale up for content transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glowing outline and shadow effects */
+.glow-primary {
+  box-shadow: 0 0 30px 2px rgba(115, 103, 240, 0.25);
+}
+
+.glow-card {
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px 0px rgba(115, 103, 240, 0.03);
+}
+
+/* Custom scrollbars for the card result content */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 @layer utilities {
